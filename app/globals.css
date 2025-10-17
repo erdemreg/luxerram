@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dashboard specific styles */
+.dashboard-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dashboard-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.dashboard-scrollbar::-webkit-scrollbar-thumb {
+  background: #CBB26A;
+  border-radius: 10px;
+}
+
+.dashboard-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #B8A05A;
+}
+
+/* Glassmorphism effects */
+.glass-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.glass-card-strong {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+}
+
+.glass-button {
+  background: rgba(203, 178, 106, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(203, 178, 106, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(203, 178, 106, 0.3);
+  transition: all 0.3s ease;
+}
+
+.glass-button:hover {
+  background: rgba(203, 178, 106, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px 0 rgba(203, 178, 106, 0.4);
+}
+
+/* Premium animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(203, 178, 106, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(203, 178, 106, 0.6); }
+}
+
+.glow-animation {
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* Smooth transitions */
+.smooth-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  :root {
+    --luxury-white: #FFFFFF;
+    --luxury-black: #000000;
+    --luxury-gold: #CBB26A;
+  }
+
+  * {
+    @apply border-luxury-black/10;
+  }
+
+  body {
+    @apply bg-luxury-white text-luxury-black;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+
+  p, span, a, button, input, textarea {
+    @apply font-inter;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-4 bg-luxury-gold text-white font-inter font-medium tracking-wider uppercase text-sm transition-all duration-300 hover:bg-luxury-gold/90 hover:shadow-xl hover:scale-105 active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-4 bg-transparent border-2 border-luxury-black text-luxury-black font-inter font-medium tracking-wider uppercase text-sm transition-all duration-300 hover:bg-luxury-black hover:text-white hover:shadow-xl hover:scale-105 active:scale-100;
+  }
+
+  .section-title {
+    @apply font-playfair text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-wide mb-6 text-center;
+  }
+
+  .section-subtitle {
+    @apply font-inter text-base sm:text-lg md:text-xl text-luxury-black/70 max-w-3xl mx-auto text-center px-4;
+  }
+
+  .luxury-card {
+    @apply bg-white border border-luxury-black/10 rounded-none shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2;
+  }
+
+  .input-luxury {
+    @apply w-full px-6 py-4 border border-luxury-black/20 bg-white focus:border-luxury-gold focus:outline-none transition-colors duration-300 font-inter;
+  }
+
+  .link-luxury {
+    @apply text-luxury-black hover:text-luxury-gold transition-colors duration-300 font-inter;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBB26A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b89f5a;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Responsive improvements */
+@media (max-width: 640px) {
+  .section-title {
+    @apply text-3xl;
+  }
+  
+  .section-subtitle {
+    @apply text-sm px-2;
+  }
+}
+
+@media (min-width: 1280px) {
+  .max-w-7xl {
+    max-width: 80rem;
+  }
+}
+
+/* Selection color */
+::selection {
+  background-color: #CBB26A;
+  color: white;
+}
+
+/* Remove spinner from number inputs */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
